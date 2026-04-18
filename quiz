@@ -1,0 +1,121 @@
+import random
+
+def quiz(perguntas):
+    pontuacao = 0
+    random.shuffle(perguntas)
+
+    for pergunta, opcoes, resposta_correta in perguntas:
+        print("\n" + pergunta)
+
+        for i, opcao in enumerate(opcoes, start=1):
+            print(f"{i}. {opcao}")
+
+        try:
+            resposta_usuario = int(input("Escolha a opção correta (1, 2, 3...): "))
+
+            if resposta_usuario == resposta_correta:
+                print("Resposta correta!")
+                pontuacao += 1
+            else:
+                print("Resposta incorreta.")
+
+        except ValueError:
+            print("Entrada inválida! Digite apenas o número da opção.")
+
+    print(f"\nFim do Questionário! Total de pontos: {pontuacao}/{len(perguntas)}")
+
+
+def main():
+    perguntas_e_respostas = [
+        ("Como você define uma classe em Python?",
+         ["Usando a palavra-chave class seguida do nome da classe",
+          "Usando a palavra-chave def seguida do nome da classe",
+          "Declarando uma variável global com o nome da classe",
+          "Criando uma função com o nome da classe",
+          "Usando a palavra-chave object seguida do nome da classe"],
+         1),
+
+        ("Qual é o primeiro parâmetro obrigatório que deve ser definido em todos os métodos de uma classe em Python?",
+         ["Self", "Cls", "This", "Obj", "instance"],
+         1),
+
+        ("Qual biblioteca do Python é mais utilizada para manipulação e análise de dados em forma de tabelas como planilhas?",
+         ["NumPy", "Pandas", "Matplotlib", "Seaborn", "Requests"],
+         2),
+
+        ("Qual biblioteca do Python é comumente usada para criação de visualizações gráficas, como gráficos de linha, barras e dispersão?",
+         ["Flask", "TensorFlow", "Matplotlib", "SQLAlchemy", "Scikit-Learn"],
+         3),
+
+        ("Para que serve o comando try...except em Python?",
+         ["Para repetir um bloco de código várias vezes.",
+          "Para criar funções que retornam valores.",
+          "Para tratar erros que podem acontecer durante a execução do programa.",
+          "Para importar módulos direto.",
+          "Para converter tipos de dados."],
+         3),
+
+        ("Sobre o uso de eventos em Python, considere o módulo threading e o objeto Event. Qual das alternativas melhor descreve o uso de um Event?",
+         ["É usado para capturar exceções em threads.",
+          "É uma forma de comunicação entre threads, permitindo que uma espere até que outra sinalize a continuação.",
+          "É um tipo de exceção personalizada usada para tratar interrupções.",
+          "É usado para monitorar eventos do sistema operacional, como cliques do mouse e teclas pressionadas.",
+          "É um mecanismo de logging para registrar ações entre threads."],
+         2),
+
+        ("Em Python, subprogramas são utilizados para organizar melhor o código e evitar repetições. Qual das opções define corretamente um subprograma (função) em Python?",
+         ["Um bloco de código que é executado automaticamente toda vez que o programa inicia.",
+          "Um conjunto de instruções armazenadas em uma variável, que só pode ser executado uma vez.",
+          "Um bloco de código identificado por um nome, que pode ser chamado várias vezes e pode retornar um valor.",
+          "Uma estrutura usada apenas para armazenar dados temporários.",
+          "Um tipo especial de loop que repete comandos indefinidamente."],
+         3),
+
+        ("O que a palavra-chave def faz em Python?",
+         ["Serve para repetir comandos várias vezes.",
+          "É usada para criar uma função (subprograma).",
+          "Apaga uma variável da memória.",
+          "Cria um comentário no código.",
+          "Mostra uma mensagem na tela."],
+         2),
+
+        ("O que é uma classe em Python?",
+         ["Uma variável que armazena um valor.",
+          "Um tipo de dado numérico.",
+          "Um molde para criar objetos, definindo atributos e métodos.",
+          "Uma função que imprime informações.",
+          "Um comando para encerrar o programa."],
+         3),
+
+        ("Qual símbolo é usado para criar um comentário em Python?",
+         ["//", "<!--", "#", "/*", "<!--"],
+         3),
+
+        ("Qual comando é usado para exibir uma mensagem na tela em Python?",
+         ["Echo", "Display", "Print", "Output", "Show"],
+         3),
+
+        ("Qual é o principal propósito da herança em Python?",
+         ["Permitir que uma classe herde atributos e métodos de outra classe.",
+          "Criar variáveis globais.",
+          "Executar código assíncrono.",
+          "Definir funções privadas.",
+          "Controlar o fluxo do programa."],
+         1),
+
+        ("O que o polimorfismo permite em um programa orientado a objetos?",
+         ["Usar o mesmo método com diferentes implementações em classes diferentes.",
+          "Declarar variáveis constantes.",
+          "Evitar a criação de objetos.",
+          "Repetir código dentro de uma função.",
+          "Limitar o escopo de métodos a uma função específica."],
+         1),
+    ]
+
+    quiz(perguntas_e_respostas)
+
+
+if __name__ == "__main__":
+    main()
+    
+    
